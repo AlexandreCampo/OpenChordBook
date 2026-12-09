@@ -309,6 +309,8 @@ dialog select { min-height: 48px; padding-right: 25px; }
 .chart-size-stepper input { width: 52px; min-height: 44px; padding: 6px 2px; text-align: center; border: 0; background: transparent; appearance: textfield; }
 .chart-size-stepper input::-webkit-inner-spin-button, .chart-size-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 #chart-size-hint { margin: 16px 0; }
+#chart-instrument { width: auto; min-width: 0; }
+#chart-instrument-hint { margin: 0 0 16px; }
 .chart-tools-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .chart-tools-footer button { font-size: 13px; }
 .export-filename { overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }

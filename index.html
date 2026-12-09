@@ -94,7 +94,7 @@
     <nav class="editor-views" aria-label="Editor view"><button type="button" data-editor-view="write" aria-pressed="true" aria-controls="editor-write">Write</button><button type="button" data-editor-view="preview" aria-pressed="false" aria-controls="editor-preview">Preview</button></nav>
     <div class="editor-body">
       <section id="editor-write" aria-label="Chord entry">
-        <div class="editor-metadata editor-main-fields"><div class="editor-title-field"><label for="editor-title">Title</label><input id="editor-title" maxlength="160" placeholder="Name your tune" autocomplete="off"></div><div><label for="editor-key">Key</label><select id="editor-key"></select></div><div><label id="editor-meter-label" for="editor-meter-top">Time signature</label><div class="meter-control" role="group" aria-labelledby="editor-meter-label"><input id="editor-meter-top" type="number" min="1" max="99" step="1" inputmode="numeric" value="4" aria-label="Time signature numerator"><span aria-hidden="true">/</span><input id="editor-meter-bottom" type="number" min="1" max="99" step="1" inputmode="numeric" value="4" aria-label="Time signature denominator"></div></div></div>
+        <div class="editor-metadata editor-main-fields"><div class="editor-title-field"><label for="editor-title">Title</label><input id="editor-title" maxlength="160" placeholder="Name your tune" autocomplete="off"></div><div><label for="editor-key">Key <span>concert</span></label><select id="editor-key"></select></div><div><label id="editor-meter-label" for="editor-meter-top">Time signature</label><div class="meter-control" role="group" aria-labelledby="editor-meter-label"><input id="editor-meter-top" type="number" min="1" max="99" step="1" inputmode="numeric" value="4" aria-label="Time signature numerator"><span aria-hidden="true">/</span><input id="editor-meter-bottom" type="number" min="1" max="99" step="1" inputmode="numeric" value="4" aria-label="Time signature denominator"></div></div></div>
         <details id="editor-details"><summary>Composer &amp; style <span>optional</span></summary><div class="editor-metadata"><div><label for="editor-composer">Composer</label><input id="editor-composer" maxlength="160" autocomplete="off"></div><div><label for="editor-style">Style</label><input id="editor-style" maxlength="80" placeholder="e.g. Swing" autocomplete="off"></div></div></details>
         <div class="editor-chord-label"><label for="editor-chords">Chords</label><span id="editor-bar-count"></span></div>
         <p id="editor-chord-hint" class="dialog-hint">Separate bars with <b>|</b> or a new line. Four bars per chart row.</p>
@@ -152,7 +152,7 @@
   <nav id="bottombar" aria-label="Chart controls" hidden>
     <button id="btn-prev" class="icon-btn" aria-label="Previous song" title="Previous song (←)"><svg class="flip"><use href="#i-chevron"/></svg></button>
     <div class="control-group"><span class="control-label">CHART SIZE</span><div class="zoom-group"><button id="btn-zoom-out" class="icon-btn" aria-label="Smaller chart" title="Smaller chart ([)">A−</button><button id="btn-zoom-reset" class="text-btn" aria-label="Reset chart to fit" title="Auto-fit (0)">Fit</button><button id="btn-zoom-in" class="icon-btn" aria-label="Larger chart" title="Larger chart (])">A+</button></div></div>
-    <div class="control-group"><span class="control-label">TRANSPOSE</span><div class="transpose-group"><button id="btn-transpose-down" class="icon-btn" aria-label="Transpose down" title="Transpose down (−)">♭</button><button id="transpose-display" class="text-btn" aria-label="Reset transposition" title="Reset transposition" aria-live="polite">0</button><button id="btn-transpose-up" class="icon-btn" aria-label="Transpose up" title="Transpose up (+)">♯</button></div></div>
+    <div class="control-group"><span id="transpose-label" class="control-label">TRANSPOSE</span><div class="transpose-group"><button id="btn-transpose-down" class="icon-btn" aria-label="Transpose down" title="Transpose down (−)">♭</button><button id="transpose-display" class="text-btn" aria-label="Reset transposition" title="Reset transposition" aria-live="polite">0</button><button id="btn-transpose-up" class="icon-btn" aria-label="Transpose up" title="Transpose up (+)">♯</button></div></div>
     <button id="btn-next" class="icon-btn" aria-label="Next song" title="Next song (→)"><svg><use href="#i-chevron"/></svg></button>
   </nav>
 </div>
@@ -179,6 +179,11 @@
 
 <dialog id="chart-tools-dialog" aria-labelledby="chart-tools-title">
   <div class="dialog-top"><h2 id="chart-tools-title">Chart settings</h2><button class="icon-btn" data-close-dialog aria-label="Close chart settings"><svg><use href="#i-close"/></svg></button></div>
+  <div class="chart-size-setting">
+    <label for="chart-instrument">Instrument</label>
+    <select id="chart-instrument" aria-describedby="chart-instrument-hint"><option value="C">C · Piano, Guitar, Voice</option><option value="Bb">B♭ · Trumpet, Tenor Sax</option><option value="Eb">E♭ · Alto, Baritone Sax</option><option value="F">F · Horn, English Horn</option><option value="G">G · Alto Flute</option></select>
+  </div>
+  <p id="chart-instrument-hint" class="dialog-hint">Charts are shown in your instrument's key. Saved and exported charts stay in concert pitch.</p>
   <div class="chart-size-setting">
     <label for="chart-default-size">Default size <span>pt</span></label>
     <div class="chart-size-stepper"><button type="button" data-size-input="chart-default-size" data-size-step="-1" aria-label="Decrease default chart size">−</button><input id="chart-default-size" type="number" min="8" max="36" step="1" inputmode="numeric" value="18" aria-describedby="chart-size-hint"><button type="button" data-size-input="chart-default-size" data-size-step="1" aria-label="Increase default chart size">+</button></div>

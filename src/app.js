@@ -13,7 +13,10 @@ import * as discover from './discover.js';
 import { initEditor, openEditor } from './editor.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { currentId: null, currentSong: null, transpose: 0, loadRequest: 0, queue: [] };
+const state = { currentId: null, currentSong: null, transpose: 0, instrument: 'C', loadRequest: 0, queue: [] };
+// Semitones from concert pitch to the written part. Songs stay in concert pitch;
+// only the reader applies the offset, so the transpose number starts at 0.
+const instrumentOffsets = { C: 0, Bb: 2, Eb: 9, F: 7, G: 5 };
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 let explicitTheme = null;
 
@@ -110,7 +113,7 @@ async function loadSong(id, preserveQueue = false) {
 function renderCurrent({ resetSize = false } = {}) {
   if (!state.currentSong) return;
   try {
-    const rendered = renderSong(state.currentSong, $('chart-container'), { transpose: state.transpose });
+    const rendered = renderSong(state.currentSong, $('chart-container'), { transpose: state.transpose + instrumentOffsets[state.instrument] });
     $('chart-key').textContent = rendered.key || state.currentSong.key || '—';
     applyChartSize({ reset: resetSize });
   } catch (err) {
@@ -127,6 +130,11 @@ function setTranspose(delta) {
   if (state.transpose > 6) state.transpose -= 12;
   $('transpose-display').textContent = `${state.transpose > 0 ? '+' : ''}${state.transpose}`;
   renderCurrent();
+}
+
+function syncInstrument() {
+  $('chart-instrument').value = state.instrument;
+  $('transpose-label').textContent = state.instrument === 'C' ? 'TRANSPOSE' : `TRANSPOSE · ${state.instrument.replace('b', '♭')}`;
 }
 
 function navigate(direction) {
@@ -248,6 +256,14 @@ function wireUI() {
   $('btn-transpose-up').addEventListener('click', () => setTranspose(1));
   $('btn-transpose-down').addEventListener('click', () => setTranspose(-1));
   $('transpose-display').addEventListener('click', () => setTranspose(null));
+  $('chart-instrument').addEventListener('change', (event) => {
+    state.instrument = event.target.value;
+    syncInstrument();
+    renderCurrent();
+    setMeta('instrument', state.instrument).catch(() => {
+      document.dispatchEvent(new CustomEvent('app-notice', { detail: 'Could not save the instrument on this device.' }));
+    });
+  });
   $('btn-prev').addEventListener('click', () => navigate(-1));
   $('btn-next').addEventListener('click', () => navigate(1));
   const fileInput = $('file-input');
@@ -352,8 +368,10 @@ function wireUI() {
 async function init() {
   applyTheme();
   wireUI();
-  const [theme, lastId] = await Promise.all([getMeta('theme'), getMeta('lastSongId'), initChartSizing()]);
+  const [theme, lastId, instrument] = await Promise.all([getMeta('theme'), getMeta('lastSongId'), getMeta('instrument'), initChartSizing()]);
   explicitTheme = ['light', 'dark'].includes(theme) ? theme : null;
+  if (Object.hasOwn(instrumentOffsets, instrument)) state.instrument = instrument;
+  syncInstrument();
   applyTheme();
   await library.refresh();
   await library.restoreView();

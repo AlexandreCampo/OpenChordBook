@@ -17,6 +17,7 @@ You can also write your own charts or import playlists.
 ## What it does
 
 - Read charts offline; transpose, resize and switch between day/night themes.
+- Read in your instrument's key (B♭, E♭, F or G); tunes stay stored in concert pitch.
 - Write chords with a live preview, named sections, repeats and mixed meters.
 - Organize tunes in nested folders and choose a destination before importing.
 - Import iReal Pro HTML exports or paste `irealb://` links.
