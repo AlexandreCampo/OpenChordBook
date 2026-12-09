@@ -107,9 +107,11 @@ public class MainActivity extends Activity {
         // untappable. WebView ignores setPadding for web content, so
         // translate the system bar insets into layout margins instead.
         // Insets were already dispatched when setContentView attached the
-        // view, so force a redispatch to reach this listener.
+        // view, so force a redispatch to reach this listener. Include the
+        // display cutout: reading mode hides the bars, but a camera hole
+        // would otherwise cover the top controls.
         ViewCompat.setOnApplyWindowInsetsListener(webView, (View v, WindowInsetsCompat insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             lp.topMargin = bars.top;
             lp.bottomMargin = bars.bottom;
