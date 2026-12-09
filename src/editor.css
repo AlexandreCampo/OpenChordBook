@@ -18,6 +18,7 @@
 #editor-write details { margin: 16px 0 22px; }
 #editor-write summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 8px 0; min-height: 40px; }
 #editor-write summary span { font-size: 11px; margin-left: 6px; }
+#editor-write label span { font-weight: 400; color: var(--muted); }
 #editor-details .editor-metadata { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 8px; }
 .editor-chord-label { display: flex; justify-content: space-between; align-items: baseline; }
 #editor-bar-count { color: var(--muted); font-size: 12px; }

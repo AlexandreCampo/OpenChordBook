@@ -21,6 +21,14 @@ both. The live A−/A+ buttons override the size for the current tune. Opening
 another tune restores automatic sizing; rotation refits unless you chose a
 manual size. Older global zoom adjustments no longer carry over between tunes.
 
+Players of transposing instruments can choose **Instrument** in Chart settings:
+C (piano, guitar, voice and other concert-pitch instruments), B♭ (trumpet,
+clarinet, soprano/tenor sax), E♭ (alto/baritone sax), F (horn, English horn) or
+G (alto flute). Every tune then opens in that instrument's key with the transpose
+number at 0, and the bottom bar shows the instrument beside TRANSPOSE. The choice
+is saved on this device. Tunes are always stored, edited and exported in concert
+pitch, so the editor's key and exported files are unaffected.
+
 Time signatures sit between the opening barline and the first chord, with space
 reserved only on rows that need them. Imported and authored meters use the same
 aligned music-font numerals. Auto-fit includes this space; a dense row that cannot fit at the
